@@ -20,9 +20,9 @@ jobs:
         run: docker compose up -d
 
       - name: Wait for app
-   s     run: |
-          sleep 5
-          curl -f http://localhost:5000 || exit 1
+        run: |
+          sleep 10
+          curl -f http://localhost:5000
 
       - name: Shutdown
-        run: docker compose down
+        run: docker compose downs
