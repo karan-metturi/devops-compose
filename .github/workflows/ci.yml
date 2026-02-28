@@ -25,4 +25,4 @@ jobs:
           curl -f http://localhost:5000
 
       - name: Shutdown
-        run: docker compose downs
+        run: docker compose down
