@@ -1,0 +1,28 @@
+name: Compose CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build services
+        run: docker compose build
+
+      - name: Start services
+        run: docker compose up -d
+
+      - name: Wait for app
+   s     run: |
+          sleep 5
+          curl -f http://localhost:5000 || exit 1
+
+      - name: Shutdown
+        run: docker compose down
